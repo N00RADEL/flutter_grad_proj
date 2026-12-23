@@ -19,6 +19,18 @@ class ImageNews extends StatelessWidget {
         height: height,
         width: double.infinity,
         fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return Container(
+            height: height,
+            width: double.infinity,
+            color: Colors.grey.shade800,
+            child: const Icon(
+              Icons.broken_image,
+              color: Colors.white54,
+              size: 50,
+            ),
+          );
+        },
       ),
     );
   }
