@@ -18,6 +18,7 @@ class NewsApp extends StatelessWidget {
       initialRoute: AppRoutes.home,
       routes: {
         AppRoutes.home: (context) => const HomeScreen(),
+        AppRoutes.newsDetail: (context) => const DetailsScreen(),
       },
     );
   }
