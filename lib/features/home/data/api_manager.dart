@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:news_app/core/api/result_api.dart';
-import 'package:news_app/data/news_model.dart';
+import 'package:news_app/features/home/data/news_model.dart';
 
 class ApiManager {
   static Future<ResultApi<NewsModel>> getNews() async {

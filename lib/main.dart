@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
 import 'core/routes/app_routes.dart';
-import 'view/screens/home_screen.dart';
-import 'view/screens/details_screen.dart';
-import 'dart:developer';
-import 'data/api_manager.dart';
-void main() async {
-  var newsModel = await ApiManager.getNews();
-  log(newsModel.status ?? "");
-  log(newsModel.articles?.first.title ?? "");
+import 'features/home/view/screens/home_screen.dart';
+import 'features/home/view/screens/details_screen.dart';
+
+void main() {
   runApp(const NewsApp());
 }
 
