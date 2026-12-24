@@ -3,19 +3,30 @@ import 'package:news_app/features/domain/entities/news_entity.dart';
 import '../screens/details_screen.dart';
 import 'image_news.dart';
 
-class ItemCardNews extends StatelessWidget {
+class ItemCardNews extends StatefulWidget {
   const ItemCardNews({super.key, required this.article});
 
   final ArticleEntity article;
 
   @override
+  State<ItemCardNews> createState() => _ItemCardNewsState();
+}
+
+class _ItemCardNewsState extends State<ItemCardNews> {
+  bool _imageFailed = false;
+
+  @override
   Widget build(BuildContext context) {
+    if (_imageFailed) {
+      return const SizedBox.shrink();
+    }
+
     return InkWell(
       onTap: () {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => DetailsScreen(article: article),
+            builder: (context) => DetailsScreen(article: widget.article),
           ),
         );
       },
@@ -27,14 +38,21 @@ class ItemCardNews extends StatelessWidget {
           spacing: 10,
           children: [
             ImageNews(
-              image: article.urlToImage,
+              image: widget.article.urlToImage,
+              onError: () {
+                if (mounted && !_imageFailed) {
+                  setState(() {
+                    _imageFailed = true;
+                  });
+                }
+              },
             ),
             Text(
-              article.author,
+              widget.article.author,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             Text(
-              article.title,
+              widget.article.title,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ],
