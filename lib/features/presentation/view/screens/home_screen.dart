@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/features/data/api/home_api_imp.dart';
 import 'package:news_app/features/data/repo/data_source/home_data_source_imp.dart';
 import 'package:news_app/features/data/repo/repo/home_repo_imp.dart';
+import 'package:news_app/features/domain/entities/news_entity.dart';
+import 'package:news_app/features/domain/use_case/get_news_use_case.dart';
 import '../../view_model/news_cubit.dart';
 import '../../view_model/news_state.dart';
 import '../widgets/item_card_news.dart';
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -22,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NewsCubit(HomeRepoImp(HomeDataSourceImp()))
+      create: (context) => NewsCubit(GetNewsUseCase(HomeRepoImp(HomeDataSourceImp(HomeApiImp()))))
         ..intent(GetArticles(1))
         ..intent(Source()),
       child: Scaffold(
@@ -42,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _successView(articles) {
+  Widget _successView(List<ArticleEntity> articles) {
     return ListView.builder(
       itemCount: articles.length,
       itemBuilder: (context, index) {

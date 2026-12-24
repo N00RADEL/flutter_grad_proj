@@ -1,11 +1,11 @@
-import 'package:news_app/features/data/model/news_model.dart';
+import 'package:news_app/features/domain/entities/news_entity.dart';
 
 sealed class NewsState {}
 
 class NewsLoading extends NewsState {}
 
 class NewsSuccess extends NewsState {
-  List<Articles> articles;
+  List<ArticleEntity> articles;
   NewsSuccess(this.articles);
 }
 
