@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/news_model.dart';
+import '../../../data/model/news_model.dart';
 import 'image_news.dart';
 
 class ItemCardNews extends StatelessWidget {

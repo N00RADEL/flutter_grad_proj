@@ -1,16 +1,18 @@
+import 'package:news_app/features/data/model/news_model.dart';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:news_app/core/api/result_api.dart';
-import 'package:news_app/features/home/data/news_model.dart';
+import 'home_data_source_interface.dart';
 
-class ApiManager {
-  static Future<ResultApi<NewsModel>> getNews() async {
+class HomeDataSourceImp implements HomeDataSourceInterface {
+  @override
+  Future<ResultApi<NewsModel>> getNews() async {
     try {
       Uri url = Uri.https("newsapi.org", "/v2/everything", {
         "q": "bitcoin",
-        "apiKey": "84a76054f1b54e2daecb7257473cfd07",
+        "apiKey": "fe3889024c19498da3a6be826bf2ea59",
       });
       var response = await http.get(url);
       if (response.statusCode >= 200 && response.statusCode < 300) {
